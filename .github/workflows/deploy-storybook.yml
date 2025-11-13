@@ -1,0 +1,25 @@
+name: Build and Publish storybook to GitHub Pages
+
+on:
+    push:
+        branches:
+            - 'main'
+            
+permissions:
+    id-token: write
+    pages: write
+            
+jobs:
+    deploy:
+        environment:
+            name: github-pages
+            url: ${{ steps.build-publish.outputs.page_url }}
+        runs-on: ubuntu-latest
+        steps:
+            - id: build-publish
+              uses: bitovi/github-actions-react-to-github-pages@v1.2.4
+              with:
+                  token: ${{ secrets.GITHUB_TOKEN }}
+                  install_command: yarn install
+                  path: ./storybook-static
+                  build_command: yarn build-storybook
